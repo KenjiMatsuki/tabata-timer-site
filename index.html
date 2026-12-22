@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tabata Timer - シンプルで使いやすいインターバルトレーニングタイマー">
+<title>Tabata Timer | Interval Training</title>
+<style>
+:root {
+  --bg: #080d12;
+  --panel: #111a23;
+  --line: #354452;
+  --lime: #b7f34a;
+  --yellow: #f3ed45;
+  --cyan: #39c5f0;
+  --white: #f4f7fa;
+  --muted: #8997a5;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  line-height: 1.7;
+}
+header {
+  padding: 24px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #202b35;
+}
+.logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.logo span { color: var(--lime); }
+nav { display: flex; gap: 25px; }
+nav a, footer a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+nav a:hover, footer a:hover { color: var(--lime); }
+.hero {
+  max-width: 1100px;
+  margin: auto;
+  padding: 90px 7% 80px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 55px;
+  align-items: center;
+}
+.eyebrow {
+  color: var(--lime);
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+h1 {
+  font-size: clamp(38px, 6vw, 65px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+h1 span { color: var(--lime); }
+.hero p { color: var(--muted); font-size: 16px; }
+.button {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 13px 26px;
+  background: var(--lime);
+  color: #10170a;
+  border-radius: 30px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.preview {
+  background: linear-gradient(145deg, #15212c, #0c1219);
+  border: 1px solid #526272;
+  border-radius: 25px;
+  padding: 28px;
+  box-shadow: 0 20px 70px #0008;
+}
+.preview-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.phase { color: var(--yellow); font-size: 22px; font-weight: bold; }
+.timer { font-size: 54px; font-weight: 900; color: var(--yellow); }
+.progress {
+  height: 9px;
+  border-radius: 10px;
+  background: var(--yellow);
+  margin: 25px 0;
+}
+.set { text-align: center; color: var(--muted); }
+.settings {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 25px;
+}
+.setting {
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 4px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.setting strong { display: block; font-size: 25px; color: white; }
+.setting:nth-child(1) { border-color: var(--yellow); }
+.setting:nth-child(2) { border-color: var(--lime); }
+.setting:nth-child(3) { border-color: var(--cyan); }
+section.content {
+  max-width: 1000px;
+  margin: auto;
+  padding: 65px 7%;
+}
+.section-label {
+  color: var(--lime);
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+h2 { font-size: 30px; margin: 8px 0 28px; }
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.feature {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+.feature .number { color: var(--lime); font-size: 28px; font-weight: bold; }
+.feature p { color: var(--muted); font-size: 14px; }
+.faq {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+}
+.faq h3 { font-size: 17px; }
+.faq p { color: var(--muted); font-size: 14px; }
+.contact {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 30px;
+}
+.contact a { color: var(--lime); }
+footer {
+  border-top: 1px solid #202b35;
+  padding: 35px 7%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+footer div { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 15px; }
+@media(max-width:700px) {
+  header { padding: 18px 5%; }
+  nav { gap: 12px; }
+  nav a { font-size: 11px; }
+  .logo { font-size: 17px; }
+  .hero { grid-template-columns: 1fr; padding-top: 55px; gap: 35px; }
+  .features { grid-template-columns: 1fr; }
+  .timer { font-size: 43px; }
+  section.content { padding: 45px 6%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TABATA <span>TIMER</span></div>
+  <nav>
+    <a href="#features">特徴</a>
+    <a href="#guide">使い方</a>
+    <a href="#support">サポート</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <div class="eyebrow">INTERVAL TRAINING SYSTEM</div>
+    <h1>YOUR TRAINING.<br><span>YOUR RHYTHM.</span></h1>
+    <p>シンプルに、集中する。<br>
+    トレーニングのリズムを、自分のスタイルで。</p>
+    <a class="button" href="#features">アプリについて</a>
+  </div>
+  <div class="preview">
+    <div class="preview-top">
+      <span class="phase">準備</span>
+      <span class="timer">00:07</span>
+    </div>
+    <div class="progress"></div>
+    <div class="set">SET　<strong>01</strong>　/　10</div>
+    <div class="settings">
+      <div class="setting">準備<strong>7</strong>秒</div>
+      <div class="setting">運動<strong>30</strong>秒</div>
+      <div class="setting">休憩<strong>10</strong>秒</div>
+      <div class="setting">セット<strong>10</strong>回</div>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="features">
+  <div class="section-label">FEATURES</div>
+  <h2>トレーニングに集中するために。</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="number">01</div>
+      <h3>シンプルな操作</h3>
+      <p>時間とセット数を画面上で設定。すぐにトレーニングを始められます。</p>
+    </div>
+    <div class="feature">
+      <div class="number">02</div>
+      <h3>見やすい画面</h3>
+      <p>準備・運動・休憩を色で表示。現在のフェーズをひと目で確認できます。</p>
+    </div>
+    <div class="feature">
+      <div class="number">03</div>
+      <h3>サウンド通知</h3>
+      <p>フェーズの切り替わりを音でお知らせ。画面を見続ける必要はありません。</p>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="guide">
+  <div class="section-label">HOW TO USE</div>
+  <h2>使い方</h2>
+  <div class="features">
+    <div class="feature">
+      <div class="number">01</div>
+      <h3>時間を設定</h3>
+      <p>準備・運動・休憩の時間とセット数を設定します。</p>
+    </div>
+    <div class="feature">
+      <div class="number">02</div>
+      <h3>スタート</h3>
+      <p>スタートボタンを押してトレーニングを開始します。</p>
+    </div>
+    <div class="feature">
+      <div class="number">03</div>
+      <h3>トレーニング</h3>
+      <p>音と画面表示に合わせて、自分のペースで取り組みます。</p>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="support">
+  <div class="section-label">SUPPORT</div>
+  <h2>サポート・よくある質問</h2>
+  <div class="faq">
+    <h3>Q. バックグラウンドでもタイマーは動きますか？</h3>
+    <p>アプリをバックグラウンドにした場合も、通知でフェーズの切り替わりをお知らせします。</p>
+  </div>
+  <div class="faq">
+    <h3>Q. 音が鳴らない場合は？</h3>
+    <p>アプリ内の音設定、端末の音量、通知設定をご確認ください。</p>
+  </div>
+  <div class="faq">
+    <h3>Q. 問い合わせはどこからできますか？</h3>
+    <p>お問い合わせ先は、公開準備が整い次第こちらに掲載します。</p>
+  </div>
+  <div class="contact">
+    <h3>お問い合わせ</h3>
+    <p>アプリに関するご質問・不具合のご報告は、公開予定のサポート窓口からご連絡ください。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div>
+    <a href="#support">サポート</a>
+    <a href="privacy.html">プライバシーポリシー</a>
+  </div>
+  TABATA TIMER · INTERVAL TRAINING SYSTEM
+</footer>
+</body>
+</html>
